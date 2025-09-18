@@ -1,0 +1,239 @@
+openapi: 3.0.0
+info:
+  title: Multimodal Explorer API
+  description: REST API für den Multimodal Explorer
+  version: 1.0.0
+  contact:
+    name: Ekin Ala
+servers:
+  - url: http://localhost:7070
+    description: Lokal
+
+paths:
+  /:
+    get:
+      summary: Liefert eine Seite mit einer Übersicht aller Tagesordnungspunkte
+      description: Liefert eine Seite mit einer Übersicht aller Tagesordnungspunkte
+      responses:
+        '200':
+          description: Erfolgreiche Anfrage
+          content:
+            text/html:
+              schema:
+                type: string
+
+  /speaker:
+    get:
+      summary: Liefert eine Seite mit einer Übersicht aller Abgeordneten
+      description: Liefert eine Seite mit einer Übersicht aller Abgeordneten
+      responses:
+        '200':
+          description: Erfolgreiche Anfrage
+          content:
+            text/html:
+              schema:
+                type: string
+
+  /speaker/{id}:
+    get:
+      summary: Liefert eine Seite mit Detailinformationen zu einem Abgeordneten
+      description: Liefert eine Seite mit Detailinformationen zu einem Abgeordneten
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID des Abgeordneten
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Erfolgreiche Anfrage
+          content:
+            text/html:
+              schema:
+                type: string
+        '404':
+          description: Abgeordneter nicht gefunden
+          content:
+            text/plain:
+              schema:
+                type: string
+
+  /agenda/{id}:
+    get:
+      summary: Liefert eine Seite mit Detailinformationen zu einem Tagesordnungspunkt und zugehörigen Reden
+      description: Liefert eine Seite mit Detailinformationen zu einem Tagesordnungspunkt und zugehörigen Reden
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID des Tagesordnungspunktes
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Erfolgreiche Anfrage
+          content:
+            text/html:
+              schema:
+                type: string
+        '404':
+          description: Tagesordnungspunkt nicht gefunden oder keine Reden vorhanden
+          content:
+            text/plain:
+              schema:
+                type: string
+
+  /nlp:
+    get:
+      summary: Liefert eine Seite mit Visualisierungen der NLP-Analysen (Topics, POS, Named Entities, Sentiment)
+      description: Liefert eine Seite mit Visualisierungen der NLP-Analysen (Topics, POS, Named Entities, Sentiment)
+      responses:
+        '200':
+          description: Erfolgreiche Anfrage
+          content:
+            text/html:
+              schema:
+                type: string
+        '404':
+          description: Keine NLP-Analysen gefunden
+          content:
+            text/plain:
+              schema:
+                type: string
+
+  /nlp/ids:
+    get:
+      summary: Liefert eine Liste aller verfügbaren Dokument-IDs für NLP-Analysen
+      description: Diese Endpunkt gibt alle in der textAnalysis-Sammlung verfügbaren Dokument-IDs zurück. Diese IDs können für die Filterung von NLP-Analysen verwendet werden.
+      responses:
+        '200':
+          description: Erfolgreiche Anfrage
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ids:
+                    type: array
+                    items:
+                      type: string
+                    description: Liste aller verfügbaren Dokument-IDs
+                example:
+                  ids: [ "doc_123", "doc_456", "doc_789" ]
+
+  /nlp/filter:
+    post:
+      summary: Filtert NLP-Daten basierend auf ausgewählten Dokument-IDs
+      description: Dieser Endpunkt nimmt eine Liste von Dokument-IDs entgegen und gibt gefilterte NLP-Analysedaten zurück, die nur die ausgewählten Dokumente berücksichtigen.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ids:
+                  type: array
+                  items:
+                    type: string
+                  description: Liste der ausgewählten Dokument-IDs für die Filterung
+              required:
+                - ids
+              example:
+                ids: [ "doc_123", "doc_456" ]
+      responses:
+        '200':
+          description: Erfolgreiche Anfrage mit gefilterten Daten
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  topicBubbleData:
+                    type: object
+                    description: Daten für das Topic Bubble Chart
+                  posBarData:
+                    type: array
+                    description: Daten für das POS Bar Chart
+                  sentimentRadarData:
+                    type: array
+                    description: Daten für das Sentiment Radar Chart
+                  namedEntitiesData:
+                    type: object
+                    description: Daten für das Named Entities Sunburst Chart
+        '400':
+          description: Keine IDs zum Filtern angegeben
+          content:
+            text/plain:
+              schema:
+                type: string
+  /export/pdf:
+    post:
+      summary: Erstellt eine PDF-Datei mit ausgewählten Reden und deren Analysen
+      description: Dieser Endpunkt nimmt eine Liste von Rede-IDs entgegen und erzeugt ein PDF-Dokument, das die ausgewählten Reden zusammen mit ihren NLP-Analyseergebnissen enthält.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ids:
+                  type: array
+                  items:
+                    type: string
+                  description: Liste der ausgewählten Rede-IDs für den PDF-Export
+              required:
+                - ids
+              example:
+                ids: [ "speech_123", "speech_456" ]
+      responses:
+        '200':
+          description: Erfolgreiche Erstellung des PDFs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  filename:
+                    type: string
+                    description: Name der erstellten PDF-Datei
+                example:
+                  filename: "speeches_20250324_120000.pdf"
+        '400':
+          description: Keine Reden für den Export ausgewählt
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Fehlermeldung
+                example:
+                  error: "Bitte wählen Sie mindestens eine Rede für den Export aus."
+        '404':
+          description: Keine der angegebenen Reden wurden in der Datenbank gefunden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Fehlermeldung
+                example:
+                  error: "Keine der angegebenen Reden wurde in der Datenbank gefunden."
+        '500':
+          description: Interner Serverfehler bei der PDF-Erstellung
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Fehlermeldung
+                example:
+                  error: "PDF konnte nicht erstellt werden. Bitte überprüfe die Serverprotokolle."

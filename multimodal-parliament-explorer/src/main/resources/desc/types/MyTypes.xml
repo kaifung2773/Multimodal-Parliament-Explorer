@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<typeSystemDescription xmlns="http://uima.apache.org/resourceSpecifier">
+    <name>PlenarySpeech</name>
+    <description/>
+    <version>1.0</version>
+    <vendor/>
+    <types>
+        <!-- 1) Plenarrede: Repräsentiert das gesamte Dokument -->
+        <typeDescription>
+            <!-- Vollständiger Paketname, z. B. de.example.uima.Plenarrede -->
+            <name>de.Gruppe_8_4.Multimodal_Explorer.org.texttechnologylab.annotation.type.PlenarySpeech</name>
+            <!-- Erbt von Annotation oder DocumentAnnotation -->
+            <supertypeName>uima.cas.AnnotationBase</supertypeName>
+            <features>
+                <!-- MongoDB _id -->
+                <featureDescription>
+                    <name>documentId</name>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+
+                <!-- Sprecher-ID (falls kein eigenes Speaker-Objekt gewünscht) -->
+                <featureDescription>
+                    <name>speakerId</name>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+
+                <!-- Gesamter Rede-Text -->
+                <featureDescription>
+                    <name>text</name>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+
+                <!-- Verweis auf Protokoll-Annotation -->
+                <featureDescription>
+                    <name>protocol</name>
+                    <rangeTypeName>de.Gruppe_8_4.Multimodal_Explorer.org.texttechnologylab.annotation.type.Protocol</rangeTypeName>
+                </featureDescription>
+
+                <!-- Verweis auf Agenda-Annotation -->
+                <featureDescription>
+                    <name>agenda</name>
+                    <rangeTypeName>de.Gruppe_8_4.Multimodal_Explorer.org.texttechnologylab.annotation.type.Agenda</rangeTypeName>
+                </featureDescription>
+
+                <!-- Array (Liste) von TextContent-Annotationen -->
+                <featureDescription>
+                    <name>textContents</name>
+                    <rangeTypeName>uima.cas.FSArray</rangeTypeName>
+                </featureDescription>
+            </features>
+        </typeDescription>
+
+        <!-- 2) Protocol: Datum, Zeiten, Ort, etc. -->
+        <typeDescription>
+            <name>de.Gruppe_8_4.Multimodal_Explorer.org.texttechnologylab.annotation.type.Protocol</name>
+            <!-- TOP ist oft ausreichend, wenn keine Offsets nötig sind -->
+            <supertypeName>uima.cas.AnnotationBase</supertypeName>
+            <features>
+                <featureDescription>
+                    <name>date</name>
+                    <rangeTypeName>uima.cas.Long</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>startTime</name>
+                    <rangeTypeName>uima.cas.Long</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>endTime</name>
+                    <rangeTypeName>uima.cas.Long</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>index</name>
+                    <rangeTypeName>uima.cas.Integer</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>titel</name>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>place</name>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>wp</name>
+                    <rangeTypeName>uima.cas.Integer</rangeTypeName>
+                </featureDescription>
+            </features>
+        </typeDescription>
+
+        <!-- 3) Agenda: Tagesordnungspunkt, ID, Titel -->
+        <typeDescription>
+            <name>de.Gruppe_8_4.Multimodal_Explorer.org.texttechnologylab.annotation.type.Agenda</name>
+            <supertypeName>uima.cas.AnnotationBase</supertypeName>
+            <features>
+                <featureDescription>
+                    <name>index</name>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>id</name>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>title</name>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+            </features>
+        </typeDescription>
+
+        <!-- 4) MyTextContent: einzelne Abschnitte innerhalb der Rede -->
+        <typeDescription>
+            <name>de.Gruppe_8_4.Multimodal_Explorer.org.texttechnologylab.annotation.type.TextContent</name>
+            <supertypeName>uima.cas.AnnotationBase</supertypeName>
+            <features>
+                <!-- z. B. _id aus der textContent-List -->
+                <featureDescription>
+                    <name>textContentId</name>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <!-- Falls Textabschnitt einen eigenen Sprecher hat -->
+                <featureDescription>
+                    <name>textContentSpeakerId</name>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>textContentText</name>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>textContentType</name>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+            </features>
+        </typeDescription>
+    </types>
+</typeSystemDescription>

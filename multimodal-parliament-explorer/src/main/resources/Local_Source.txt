@@ -1,0 +1,5 @@
+remote_host = localhost
+remote_database = PPR_WiSe24_080
+remote_user = PPR_WiSe24_080_rw
+remote_password = B5uGGthV
+remote_port = 27017
